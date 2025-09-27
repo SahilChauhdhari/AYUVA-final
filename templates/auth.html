@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayuva - Authorization</title>
+  <link rel="icon" type="image/x-icon" href="/static/Ayuva logo.png">
+  <style>
+    /* Reset & Fonts */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0A0A0A;
+      color: #F2F2F2;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .page-container {
+        display: flex;
+        min-height: 100vh;
+        width: 100%;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    /* Left Info Panel */
+    .info-panel {
+        flex-basis: 50%;
+        background: linear-gradient(135deg, #2ECC71, #27AE60);
+        color: #0A0A0A;
+        padding: 4rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .info-panel .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 2rem;
+    }
+
+    .info-panel .logo {
+        height: 50px;
+        width: 50px;
+        background: rgba(10, 10, 10, 0.2);
+        border-radius: 50%;
+        padding: 5px;
+    }
+
+    .info-panel .logo-text {
+        font-size: 2rem;
+        font-weight: bold;
+    }
+    
+    .info-panel h2 {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+    }
+
+    .info-panel p {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+        color: #1A1A1A;
+        max-width: 500px;
+    }
+
+    .info-panel ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .info-panel ul li {
+        margin-bottom: 1rem;
+        font-size: 1rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+    }
+
+    .info-panel ul li::before {
+        content: '✓';
+        color: #0A0A0A;
+        font-weight: bold;
+        margin-right: 10px;
+        font-size: 1.2rem;
+    }
+
+    /* Right Auth Form Panel */
+    .auth-panel {
+        flex-basis: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+    }
+
+    .auth-container {
+      background: #1A1A1A;
+      padding: 3rem;
+      border-radius: 16px;
+      border: 1px solid #222;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    
+    .auth-container h1 {
+      color: #2ECC71;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .auth-container .subtitle {
+        color: #AAAAAA;
+        margin-bottom: 2.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #AAAAAA;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.9rem;
+      border: 1px solid #333;
+      background: #0A0A0A;
+      color: #F2F2F2;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      font-size: 1rem;
+    }
+    .form-group input:focus {
+        border-color: #2ECC71;
+        box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.3);
+    }
+
+    button {
+      background: #2ECC71;
+      color: #0A0A0A;
+      border: none;
+      padding: 0.9rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+      font-weight: bold;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background: #39FF14;
+      transform: translateY(-2px);
+    }
+
+    .toggle-form {
+      margin-top: 1.5rem;
+      color: #AAAAAA;
+      font-size: 0.9rem;
+    }
+
+    .toggle-form a {
+      color: #2ECC71;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .toggle-form a:hover {
+        text-decoration: underline;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .page-container {
+            flex-direction: column;
+        }
+        .info-panel {
+            flex-basis: auto;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .info-panel .logo-container, .info-panel ul li {
+            justify-content: center;
+        }
+        .info-panel p {
+            max-width: 100%;
+        }
+        .auth-panel {
+            flex-basis: auto;
+        }
+    }
+
+  </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- Left-side Informational Panel -->
+        <div class="info-panel">
+            <div class="logo-container">
+                <img src="/static/Ayuva logo.png" alt="Ayuva Logo" class="logo">
+                <span class="logo-text">Ayuva</span>
+            </div>
+            <h2>Modern Nutrient Analysis Meets Ancient Ayurveda.</h2>
+            <p>Join the platform that brings modern nutrient analysis together with ancient Ayurvedic wisdom, helping you generate holistic, patient-focused diet charts in minutes.</p>
+            <ul>
+                <li>Automated, Ayurveda-compliant diet plans</li>
+                <li>8,000+ foods with modern & Ayurvedic properties</li>
+                <li>Secure patient profile management</li>
+            </ul>
+        </div>
+
+        <!-- Right-side Authentication Panel -->
+        <div class="auth-panel">
+            <div class="auth-container">
+                <!-- Login Form -->
+                <div id="login-form">
+                    <h1>Welcome Back</h1>
+                    <p class="subtitle">Please enter your details to sign in.</p>
+                    <form action="/login" method="POST">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        <button type="submit">Login</button>
+                    </form>
+                    <p class="toggle-form">Don't have an account? <a onclick="toggleForms()">Sign Up</a></p>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signup-form" style="display: none;">
+                    <h1>Create an Account</h1>
+                    <p class="subtitle">Get started with Ayuva today.</p>
+                    <form action="/register" method="POST">
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" name="password" required>
+                        </div>
+                        <button type="submit">Create Account</button>
+                    </form>
+                    <p class="toggle-form">Already have an account? <a onclick="toggleForms()">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleForms() {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+
+            if (loginForm.style.display === 'none') {
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+            } else {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
